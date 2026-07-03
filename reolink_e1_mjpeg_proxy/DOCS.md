@@ -32,7 +32,7 @@ Add this to the matching `entity_config` entry:
 ```yaml
 camera.kamera_1_schnappschusse_in_standardauflosung:
   name: "Kamera 1"
-  stream_source: -f mjpeg -i http://192.168.178.158:8099/camera.mjpeg
+  stream_source: -f mjpeg -i http://098a0eae-reolink-e1-mjpeg-proxy:8099/camera.mjpeg
   support_audio: false
   max_width: 640
   max_height: 360
