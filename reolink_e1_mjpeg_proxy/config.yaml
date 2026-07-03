@@ -1,0 +1,36 @@
+name: "Reolink E1 MJPEG Proxy"
+version: "0.1.0"
+slug: "reolink_e1_mjpeg_proxy"
+description: "Turns a Home Assistant snapshot camera into a low-FPS MJPEG stream"
+url: "https://github.com/felixfslr/reolink-e1-mjpeg-proxy-ha-app"
+arch:
+  - aarch64
+  - amd64
+startup: application
+boot: auto
+init: false
+homeassistant_api: true
+ingress: true
+ingress_port: 8099
+panel_icon: mdi:cctv
+panel_title: "Reolink MJPEG"
+ports:
+  8099/tcp: 8099
+ports_description:
+  8099/tcp: "MJPEG proxy web server"
+webui: "http://[HOST]:[PORT:8099]"
+watchdog: "http://[HOST]:[PORT:8099]/health"
+options:
+  camera_entity_id: "camera.kamera_1_schnappschusse_in_standardauflosung"
+  fps: 1.0
+  width: 640
+  height: 360
+  stream_path: "/camera.mjpeg"
+  log_level: "info"
+schema:
+  camera_entity_id: "match(^camera\\..+$)"
+  fps: "float(0.1,5)"
+  width: "int(0,3840)"
+  height: "int(0,2160)"
+  stream_path: "match(^/.+$)"
+  log_level: "list(trace|debug|info|notice|warning|error|fatal)"

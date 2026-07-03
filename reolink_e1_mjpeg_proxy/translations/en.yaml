@@ -1,0 +1,21 @@
+configuration:
+  camera_entity_id:
+    name: Camera entity
+    description: Home Assistant camera entity to poll for snapshots.
+  fps:
+    name: Frames per second
+    description: MJPEG output rate. Keep low for snapshot cameras.
+  width:
+    name: Width
+    description: Requested snapshot width. Use 0 for original size.
+  height:
+    name: Height
+    description: Requested snapshot height. Use 0 for original size.
+  stream_path:
+    name: Stream path
+    description: HTTP path for the MJPEG stream.
+  log_level:
+    name: Log level
+    description: Controls app logging verbosity.
+network:
+  8099/tcp: MJPEG proxy web server
